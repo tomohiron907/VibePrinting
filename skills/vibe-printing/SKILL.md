@@ -1,0 +1,69 @@
+---
+name: vibe-printing
+description: Design 3D prints (FDM) together with a person by writing toolpaths in Python with the gcoordinator library, checking them, and showing them in 3D before anything is printed. Use when the person wants to make something to 3D print from a description, sketch or idea (a vase, a lattice, an infill pattern, non-planar layers, a test print), or to change such a script, and no slicer or CAD file is involved.
+---
+
+# VibePrinting
+
+You and the person design a print together. You write the code; the person decides what
+it should be and whether it is ready. gcoordinator writes the G-code exactly as the code
+says: there is no slicer to catch mistakes, so the checks below are the safety net.
+
+## 1. Agree on what to make
+
+Before writing code, make sure you know (ask only for what you cannot infer):
+
+- the printer (`machine`, e.g. "Bambu Lab A1 mini 0.4 nozzle") and the filament;
+- the size, and what the print is for (decoration, a fit, a test);
+- anything that must be true: a hole of a given diameter, a wall thickness, a height.
+
+Restate the plan in one or two sentences, with the numbers, and go on.
+
+## 2. Write the script
+
+- Run `python -m gcoordinator guide` once per session and follow it: it is the whole API.
+- One script per print, in the person's project. Parameters at the top, in mm.
+- Build the Paths in printing order and end with `gcode = gc.GCode(paths, machine=...)`.
+  Do not save the G-code yet.
+
+## 3. Check it yourself
+
+```bash
+python -m gcoordinator check script.py --images check/
+```
+
+- Compare the size with what was agreed.
+- Read every error and warning. Fix it, or keep it only when it is intended (a designed
+  bridge) and say so to the person.
+- Look at the images (iso, top, front) for what the numbers miss: missing walls, infill
+  outside the part, a shape that is not what was asked.
+
+Fix and repeat until the check is clean or every remaining warning is explained.
+
+## 4. Show it to the person
+
+```bash
+python -m gcoordinator view script.py
+```
+
+It opens the print in 3D in their browser (or updates the open tab). Tell them what to look
+at: the size, the parts you were unsure about, and every warning you kept. Ask what to change.
+Their answer is the next step: go back to 2.
+
+## 5. Print only when the person says so
+
+When they are happy, save the file they will print (`gcode.save("name.gcode")`, or
+`"name.gcode.3mf"` for Bambu Lab printers) and tell them the estimated time and filament from
+the report. Never send anything to a printer yourself.
+
+## Judgment
+
+- gcoordinator checks the nozzle tip only. For non-planar prints, steep slopes or tall
+  features next to low ones, ask the person how far the nozzle sticks out below the hotend
+  and fan duct, and keep the height differences around the nozzle below that.
+- The first layer decides whether the print works: it must be at z = layer height, on the bed,
+  with enough contact area.
+- Prefer a small test print (a few layers, or a small piece) before a long one when the idea is
+  new or risky. Suggest it; the person decides.
+- If gcoordinator seems wrong, say so with a minimal script that shows it. Do not work around it
+  silently.

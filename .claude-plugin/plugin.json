@@ -1,0 +1,8 @@
+{
+  "name": "vibe-printing",
+  "description": "Design 3D prints together with a coding agent: write toolpaths with gcoordinator, check them, look at them in 3D, then print.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Tomohiro TANIGUCHI"
+  }
+}
