@@ -11,9 +11,15 @@ says: there is no slicer to catch mistakes, so the checks below are the safety n
 
 ## 1. Agree on what to make
 
-Before writing code, make sure you know (ask only for what you cannot infer):
+When starting a new print, always ask which printer and filament it is for, even when you
+could guess: the person may print it on another machine this time. Offer the ones used before
+in the project as choices. Turn their answer into the exact names with
+`gc.list_machines(search="a1 mini")` and `gc.list_filaments(machine)`, and confirm the name
+when there is more than one match (the nozzle size, for one). When changing an existing script,
+keep its printer unless the person says otherwise.
 
-- the printer (`machine`, e.g. "Bambu Lab A1 mini 0.4 nozzle") and the filament;
+Then make sure you know (ask only for what you cannot infer):
+
 - the size, and what the print is for (decoration, a fit, a test);
 - anything that must be true: a hole of a given diameter, a wall thickness, a height.
 
