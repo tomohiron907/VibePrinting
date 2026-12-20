@@ -96,6 +96,11 @@ class _Grid:
         return d
 
 
+def _cross2(u, v):
+    """z of the cross product of 2-D vectors (np.cross no longer takes 2-D ones in NumPy 2)."""
+    return u[..., 0] * v[..., 1] - u[..., 1] * v[..., 0]
+
+
 def _hull(p):
     p = np.unique(np.round(p, 3), axis=0)
     if len(p) < 3:
@@ -105,7 +110,7 @@ def _hull(p):
     def half(pts):
         h = []
         for q in pts:
-            while len(h) >= 2 and np.cross(h[-1] - h[-2], q - h[-2]) <= 0:
+            while len(h) >= 2 and _cross2(h[-1] - h[-2], q - h[-2]) <= 0:
                 h.pop()
             h.append(q)
         return h
@@ -119,7 +124,7 @@ def _outside(hull, q):
     if len(hull) < 3:
         return float(np.linalg.norm(q - hull.mean(0)))
     a, b = hull, np.roll(hull, -1, axis=0)
-    inside = all(np.cross(b - a, q - a) >= 0)
+    inside = all(_cross2(b - a, q - a) >= 0)
     if inside:
         return 0.0
     ab = b - a
