@@ -28,6 +28,11 @@ Restate the plan in one or two sentences, with the numbers, and go on.
 ## 2. Write the script
 
 - Run `python -m gcoordinator guide` once per session and follow it: it is the whole API.
+- Read `references/print-judgment.md` (in this skill's folder) before shaping the first print of a
+  session: rules of thumb for which shapes print cleanly and which are risky (overhang steps,
+  bridges, staying on the bed, small paths, strings). It is a loose guide, not a rule: prefer the
+  safer shape when the person does not mind, and when they want the risky one, say why it is
+  risky and what could save it.
 - One script per print, in the person's project. Parameters at the top, in mm.
 - Build the Paths in printing order and end with `gcode = gc.GCode(paths, machine=...)`.
   Do not save the G-code yet.
@@ -43,8 +48,18 @@ python -m gcoordinator check script.py --images check/
   bridge) and say so to the person.
 - Look at the images (iso, top, front) for what the numbers miss: missing walls, infill
   outside the part, a shape that is not what was asked.
+- Then run the judgment tool from this skill's folder, for what `check` does not see (steps
+  against the line width, center of mass, shaking on a bed slinger, very short paths, strings):
 
-Fix and repeat until the check is clean or every remaining warning is explained.
+  ```bash
+  python <this skill's folder>/scripts/judge.py script.py
+  ```
+
+  Its verdicts are rough. Use them to know where to look and what to tell the person, not as
+  a pass or fail; a shape it flags often prints well with more walls, a brim, slower printing
+  or another orientation.
+
+Fix and repeat until the check is clean or every remaining warning and judgment is explained.
 
 ## 4. Show it to the person
 
