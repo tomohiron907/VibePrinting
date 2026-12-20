@@ -113,7 +113,9 @@ even; a square ledge fails, because the shrinkage gathers at the corners.
   the ends gather there, exposed: it prints, but that edge is ugly.
 - When a travel cannot be avoided and must not string: travel back along the path just
   printed, without extruding, for some distance before leaving. The string is absorbed into
-  the printed line. It makes the travels longer and more complex, so use it only where it shows.
+  the printed line. `scripts/wipe.py` builds these travels (see SKILL.md). It only costs
+  travel time: on a print where looks matter, wiping every travel is fine; limit it to the
+  travels that show when the time adds up.
 - The pressure in the nozzle lags the G-code: at the start of a line the plastic comes out a
   few tenths of a mm late, at the end a little too much comes out. Even with the trick above,
   the next start lags. How much depends on the temperature and the printer: a picture to keep

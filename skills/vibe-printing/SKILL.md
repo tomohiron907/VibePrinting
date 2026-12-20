@@ -36,6 +36,12 @@ Restate the plan in one or two sentences, with the numbers, and go on.
 - One script per print, in the person's project. Parameters at the top, in mm.
 - Build the Paths in printing order and end with `gcode = gc.GCode(paths, machine=...)`.
   Do not save the G-code yet.
+- Travels leave strings. Where they would show (the person cares how it looks, and the travels
+  land on the outside or the top), wipe them: copy `scripts/wipe.py` next to the script and call
+  `wipe_travels(paths)` before `gc.GCode`. Before each travel the nozzle goes back over the line
+  it has just printed, then lifts, crosses and comes down. Pass `where=` to wipe only some
+  travels, and `distance=` / `hop=` to tune it (defaults 5 mm and 0.4 mm). Tell the person it
+  is on, since it adds travel time.
 
 ## 3. Check it yourself
 

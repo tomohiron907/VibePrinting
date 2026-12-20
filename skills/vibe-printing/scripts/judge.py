@@ -260,10 +260,12 @@ def judge(gcode):
     # 5. Strings: travels and open path ends per layer.
     n_layers = max(1, len(per_layer))
     travels = 0
+    wiped = 0
     ends = 0
     for (c, lh, p), (c2, _, _) in zip(lines[:-1], lines[1:]):
         if np.linalg.norm(c[-1, :2] - c2[0, :2]) > 1.0:
             travels += 1
+            wiped += p.travel_path is not None
     for c, lh, p in lines:
         if np.linalg.norm(c[0] - c[-1]) > 0.5:
             ends += 2
@@ -271,8 +273,10 @@ def judge(gcode):
     m["strings"] = {
         "verdict": "clean",
         "advice": "travels in most layers: see whether the strings land where they show; if they do, "
-                  "make it one stroke or travel back over the printed line" if t_per >= 0.9 else None,
+                  "make it one stroke or wipe them (scripts/wipe.py)"
+                  if (travels - wiped) / n_layers >= 0.9 else None,
         "travels_per_layer": round(t_per, 2),
+        "wiped_travels_per_layer": round(wiped / n_layers, 2),
         "open_path_ends_per_layer": round(ends / n_layers, 2),
         "note": "every travel can leave a string; it is ugly only where it shows (judge that). "
                 "One continuous stroke per layer avoids them.",
