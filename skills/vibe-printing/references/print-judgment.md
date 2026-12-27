@@ -91,6 +91,19 @@ even; a square ledge fails, because the shrinkage gathers at the corners.
   the same plate along Y (face parallel to Y, moving edgewise) is fine. Orient thin and tall
   objects with that in mind.
 
+## Too much plastic in one place
+
+- A line printed over a line already there, in the same layer, has no room: the plastic is
+  pushed out to the sides and up, the surface turns lumpy and the nozzle drags through it.
+  The same happens where lines are packed much closer than the line width.
+- Lines that cross are fine, and make the part stronger: they overlap only at the crossing.
+  What to avoid is lines lying along each other, fully overlapping (a path that goes back over
+  itself while extruding, two paths drawn on the same track, parallel lines far closer than
+  the line width).
+- Neighbouring lines about a line width apart is normal. Slightly closer is fine and sometimes
+  wanted (the sideways ledge above, 0.3–0.35 mm at a 0.4 mm nozzle).
+- Moving over a printed line without extruding (a wipe, see stringing) adds nothing: it is fine.
+
 ## Small paths
 
 - Each layer's path must be long enough to build on. Stacking very short paths (a few mm of
@@ -159,7 +172,7 @@ and fan duct). Suggest a test print.
 
 `check` warns about lines in the air and wrong layer thickness. It does not see: the step
 against the line width, the center of mass against the contact area, the height and orientation
-on a bed slinger, very short paths, path ends on visible edges, or the balance of a weave. Judge
+on a bed slinger, very short paths, lines overlapping in the same layer, path ends on visible edges, or the balance of a weave. Judge
 those from the path.
 
 ## Not important (to the author)
