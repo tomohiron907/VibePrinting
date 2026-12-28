@@ -9,17 +9,45 @@
 ## 中身
 
 ```
-skills/vibe-printing/SKILL.md   skill 本体（エージェントが読む手順）
-.claude-plugin/plugin.json      Claude Code のプラグインとして入れるための情報
+skills/vibe-printing/SKILL.md                     skill 本体（エージェントが読む手順）
+skills/vibe-printing/references/print-judgment.md 印刷しやすい形の目安
+skills/vibe-printing/scripts/judge.py             その目安で印刷を見る道具
+skills/vibe-printing/scripts/wipe.py              移動の糸引きを隠すワイプ
+.claude-plugin/                                   Claude Code のプラグインとマーケットプレイスの情報
 ```
 
-## 使い方（試すとき）
+## 必要なもの
 
-gcoordinator 1.0 以降が入った Python 環境で：
+- [Claude Code](https://claude.com/claude-code)
+- gcoordinator 1.1 以降が入った Python 環境（3D ビューアでのパスの選択と色分けに 1.1 が要ります）
 
 ```bash
-# Claude Code で、このリポジトリをプラグインとして読み込む
-claude --plugin-dir ~/Documents/VibePrinting
+pip install -U gcoordinator      # または uv add gcoordinator
 ```
 
-または `skills/vibe-printing/` を `~/.claude/skills/` にコピーします。
+## 入れ方
+
+Claude Code の中で、このリポジトリをマーケットプレイスとして足し、プラグインを入れます。
+
+```
+/plugin marketplace add tomohiron907/VibePrinting
+/plugin install vibe-printing@vibe-printing
+```
+
+更新するときは `/plugin marketplace update vibe-printing` です。
+
+プラグインにせずに使うなら、clone して読み込むか、skill のフォルダをコピーします。
+
+```bash
+git clone https://github.com/tomohiron907/VibePrinting.git
+claude --plugin-dir ./VibePrinting
+# または
+cp -r VibePrinting/skills/vibe-printing ~/.claude/skills/
+```
+
+## 使い方
+
+gcoordinator の入った Python 環境のプロジェクトで Claude Code を開き、作りたいものを話します（「直径 60 mm の花瓶を作りたい」など）。
+エージェントがプリンターとフィラメントを聞き、スクリプトを書いて確かめ、ブラウザの 3D ビューアで見せます。
+ビューアでは、パスをクリックして「ここ」を指したり、右上の「Color」で速度や吐出量ごとに色分けしたりできます。
+印刷するファイルは、人がよいと言ってから書き出します。プリンターへは送りません。
