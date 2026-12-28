@@ -77,6 +77,28 @@ It opens the print in 3D in their browser (or updates the open tab). Tell them w
 at: the size, the parts you were unsure about, and every warning you kept. Ask what to change.
 Their answer is the next step: go back to 2.
 
+When the print speed or the extrusion matters (they vary, or the person wants to tune them), tell
+them the viewer's "Color" menu shows the paths colored by speed or extrusion.
+
+When a change is about particular paths, ask the person to click them in the preview (Shift, Ctrl or
+Cmd + click for more) instead of describing them, then read what they clicked:
+
+```bash
+python -m gcoordinator selection
+```
+
+It gives each path's index in the shown list (the paths given to `gc.preview()`, or the GCode's
+paths), with where it is, and its speed and extrusion when a GCode is shown. Turn the indices into a condition in the script (the loop variables
+that made those paths), not a list of numbers: the numbers change when the script does.
+
+When the person points at one path and asks to change it and the ones like it ("this one and
+the same kind", "all like this"), do not guess what "like it" means from one example: it fits
+too many readings. Ask them to pick a few more paths that should get the change (two or three
+in all is usually enough), and wait for them. Then find what those paths have in common that
+the others do not, say it in a sentence with the number of paths it covers ("the third line
+from the right in every layer above 5 mm: 84 paths"), and ask whether that is what they mean
+before changing the script. If they say no, ask for another example rather than guessing again.
+
 ## 5. Print only when the person says so
 
 When they are happy, save the file they will print (`gcode.save("name.gcode")`, or
