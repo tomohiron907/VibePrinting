@@ -78,8 +78,8 @@ asked and before you tell the person it is ready. The images from `check` are fo
 replace it. If warnings remain, show it anyway and explain them.
 
 The browser is the default place to show it: `view` opens a tab, or updates the open one, even when
-VS Code is running. Do not show it by running the script with `gc.preview()`, which prefers the
-VS Code extension. Use VS Code only when the person asks for it
+VS Code is running. Do not show it by running the script with `gc.preview()`: up to
+gcoordinator 1.1.0 that prefers the VS Code extension. Use VS Code only when the person asks for it
 (`GCOORDINATOR_PREVIEW=vscode python script.py`, with `gc.preview(gcode)` in the script).
 
 Check that the command printed the viewer's address (`preview: http://127.0.0.1:...`) and give it to
