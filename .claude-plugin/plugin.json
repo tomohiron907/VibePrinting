@@ -6,5 +6,6 @@
     "name": "Tomohiro TANIGUCHI"
   },
   "homepage": "https://github.com/tomohiron907/VibePrinting",
-  "repository": "https://github.com/tomohiron907/VibePrinting"
+  "repository": "https://github.com/tomohiron907/VibePrinting",
+  "license": "MIT"
 }
