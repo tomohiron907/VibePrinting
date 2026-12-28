@@ -67,15 +67,28 @@ python -m gcoordinator check script.py --images check/
 
 Fix and repeat until the check is clean or every remaining warning and judgment is explained.
 
-## 4. Show it to the person
+## 4. Always show it in the browser
 
 ```bash
 python -m gcoordinator view script.py
 ```
 
-It opens the print in 3D in their browser (or updates the open tab). Tell them what to look
-at: the size, the parts you were unsure about, and every warning you kept. Ask what to change.
-Their answer is the next step: go back to 2.
+Every time you finish making or changing a print, run this once the check is done, without being
+asked and before you tell the person it is ready. The images from `check` are for you; they do not
+replace it. If warnings remain, show it anyway and explain them.
+
+The browser is the default place to show it: `view` opens a tab, or updates the open one, even when
+VS Code is running. Do not show it by running the script with `gc.preview()`, which prefers the
+VS Code extension. Use VS Code only when the person asks for it
+(`GCOORDINATOR_PREVIEW=vscode python script.py`, with `gc.preview(gcode)` in the script).
+
+Check that the command printed the viewer's address (`preview: http://127.0.0.1:...`) and give it to
+the person, in case the tab is hidden or did not open. If it printed an error instead, fix that and
+run it again. If you run on another machine than the person, that address does not work for them:
+say so, show them the images from `check`, and give them the command to run on theirs.
+
+Tell them what to look at: the size, the parts you were unsure about, and every warning you kept.
+Ask what to change. Their answer is the next step: go back to 2.
 
 When the print speed or the extrusion matters (they vary, or the person wants to tune them), tell
 them the viewer's "Color" menu shows the paths colored by speed or extrusion.
