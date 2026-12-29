@@ -19,11 +19,16 @@ skills/vibe-printing/scripts/wipe.py              移動の糸引きを隠すワ
 ## 必要なもの
 
 - [Claude Code](https://claude.com/claude-code)
-- gcoordinator 1.1 以降が入った Python 環境（3D ビューアでのパスの選択と色分けに 1.1 が要ります）
+- Python 3.10 以降
+
+gcoordinator は、エージェントが作業の始めにプロジェクトの Python 環境を確かめ、入っていなければ入れ、古ければ最新版に更新します。
+自分で入れるなら次のとおりです。
 
 ```bash
 pip install -U gcoordinator      # または uv add gcoordinator
 ```
+
+手元の gcoordinator を editable で入れている環境は、そのまま使います。
 
 ## 入れ方
 
@@ -47,7 +52,7 @@ cp -r VibePrinting/skills/vibe-printing ~/.claude/skills/
 
 ## 使い方
 
-gcoordinator の入った Python 環境のプロジェクトで Claude Code を開き、作りたいものを話します（「直径 60 mm の花瓶を作りたい」など）。
+プロジェクトのフォルダで Claude Code を開き、作りたいものを話します（「直径 60 mm の花瓶を作りたい」など）。
 エージェントがプリンターとフィラメントを聞き、スクリプトを書いて確かめます。
 作り終えたときと直したときは、必ずブラウザの 3D ビューアで結果を見せます（VS Code で見たいときは、そう伝えてください）。
 ビューアでは、パスをクリックして「ここ」を指したり、右上の「Color」で速度や吐出量ごとに色分けしたりできます。
