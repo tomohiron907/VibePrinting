@@ -1,63 +1,63 @@
 # VibePrinting
 
-コーディングエージェントと人が一緒に 3D プリントを作るための skill です。
-[gcoordinator](https://github.com/tomohiron907/gcoordinator) でノズルの経路を Python で書き、確かめ、3D で見てから印刷します。
+A skill for making 3D prints together with a coding agent.
+The agent writes the nozzle's toolpaths in Python with [gcoordinator](https://github.com/tomohiron907/gcoordinator), checks them, and shows them to you in 3D before anything is printed.
 
-- gcoordinator（ライブラリ）：事実を出す。G-code、レポート（大きさ・時間・警告）、画像、3D ビューア
-- VibePrinting（この skill）：手順と判断。何を作るかを決め、確かめ、人に見せ、印刷してよいかを人に聞く
+- gcoordinator (the library) gives the facts: the G-code, a report (size, time, warnings), images and a 3D viewer.
+- VibePrinting (this skill) gives the steps and the judgment: agree on what to make, check it, show it to you, and ask you whether to print it.
 
-## 中身
+## What is inside
 
 ```
-skills/vibe-printing/SKILL.md                     skill 本体（エージェントが読む手順）
-skills/vibe-printing/references/print-judgment.md 印刷しやすい形の目安
-skills/vibe-printing/scripts/judge.py             その目安で印刷を見る道具
-skills/vibe-printing/scripts/wipe.py              移動の糸引きを隠すワイプ
-.claude-plugin/                                   Claude Code のプラグインとマーケットプレイスの情報
+skills/vibe-printing/SKILL.md                     the skill: the steps the agent follows
+skills/vibe-printing/references/print-judgment.md rules of thumb for shapes that print well
+skills/vibe-printing/scripts/judge.py             checks a print against those rules
+skills/vibe-printing/scripts/wipe.py              wipes the nozzle before travels, to hide strings
+.claude-plugin/                                   Claude Code plugin and marketplace metadata
 ```
 
-## 必要なもの
+## Requirements
 
 - [Claude Code](https://claude.com/claude-code)
-- Python 3.10 以降
+- Python 3.10 or later
 
-gcoordinator は、エージェントが作業の始めにプロジェクトの Python 環境を確かめ、入っていなければ入れ、古ければ最新版に更新します。
-自分で入れるなら次のとおりです。
+You do not need to install gcoordinator yourself. When it starts, the agent checks your project's Python environment, installs gcoordinator if it is missing, and updates it if it is not the latest release.
+To install it by hand:
 
 ```bash
-pip install -U gcoordinator      # または uv add gcoordinator
+pip install -U gcoordinator      # or: uv add gcoordinator
 ```
 
-手元の gcoordinator を editable で入れている環境は、そのまま使います。
+If you installed a local copy of gcoordinator in editable mode, the agent uses it as it is.
 
-## 入れ方
+## Install
 
-Claude Code の中で、このリポジトリをマーケットプレイスとして足し、プラグインを入れます。
+In Claude Code, add this repository as a marketplace, then install the plugin:
 
 ```
 /plugin marketplace add tomohiron907/VibePrinting
 /plugin install vibe-printing@vibe-printing
 ```
 
-更新するときは `/plugin marketplace update vibe-printing` です。
+To update it, run `/plugin marketplace update vibe-printing`.
 
-プラグインにせずに使うなら、clone して読み込むか、skill のフォルダをコピーします。
+To use it without installing the plugin, clone the repository and load it, or copy the skill's folder:
 
 ```bash
 git clone https://github.com/tomohiron907/VibePrinting.git
 claude --plugin-dir ./VibePrinting
-# または
+# or
 cp -r VibePrinting/skills/vibe-printing ~/.claude/skills/
 ```
 
-## 使い方
+## Usage
 
-プロジェクトのフォルダで Claude Code を開き、作りたいものを話します（「直径 60 mm の花瓶を作りたい」など）。
-エージェントがプリンターとフィラメントを聞き、スクリプトを書いて確かめます。
-作り終えたときと直したときは、必ずブラウザの 3D ビューアで結果を見せます（VS Code で見たいときは、そう伝えてください）。
-ビューアでは、パスをクリックして「ここ」を指したり、右上の「Color」で速度や吐出量ごとに色分けしたりできます。
-印刷するファイルは、人がよいと言ってから書き出します。プリンターへは送りません。
+Open Claude Code in your project's folder and say what you want to make, for example "I want to make a vase 60 mm in diameter".
+The agent asks which printer and filament you use, writes the script and checks it.
+Every time it finishes or changes a print, it shows you the result in a 3D viewer in the browser (if you prefer VS Code, say so).
+In the viewer, you can click paths to point at the part you mean, and use the "Color" menu at the top right to color them by speed or extrusion.
+The agent saves the file to print only after you say it is ready, and never sends anything to a printer.
 
-## ライセンス
+## License
 
-MIT License（[LICENSE](LICENSE)）
+MIT License ([LICENSE](LICENSE))
