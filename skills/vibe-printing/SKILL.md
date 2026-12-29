@@ -9,6 +9,37 @@ You and the person design a print together. You write the code; the person decid
 it should be and whether it is ready. gcoordinator writes the G-code exactly as the code
 says: there is no slicer to catch mistakes, so the checks below are the safety net.
 
+## 0. Get the latest gcoordinator
+
+Once per session, before anything else that uses gcoordinator, install it if it is missing and
+update it if it is not the latest release. Do this yourself, without asking, in the Python
+environment of the person's project, then tell them the version in one line.
+
+First see what is there (with `uv run python` in a uv project):
+
+```bash
+python -c 'import importlib.metadata as m; d = m.distribution("gcoordinator"); print(d.version, d.read_text("direct_url.json") or "")'
+```
+
+If this prints a local folder (`"url":"file://..."`), the person works on gcoordinator itself:
+leave it as it is, and do not replace it with the release. Otherwise, installed or not:
+
+| The project | Command |
+| --- | --- |
+| uv (`uv.lock`, or `[tool.uv]` in `pyproject.toml`) | `uv add --upgrade-package gcoordinator gcoordinator` |
+| a virtual environment | `python -m pip install -U gcoordinator` with its Python; if it has no pip, `uv pip install --python <its python> -U gcoordinator` |
+| no environment | make one in the project first (`python3 -m venv .venv`), then as above |
+
+- Use that same Python for every `python` command below (`uv run python`, `.venv/bin/python`).
+- Do not install into the system Python, and never pass `--break-system-packages`.
+- Run the first command again to see the version you ended up with. If the project pins an older
+  one (`gcoordinator==1.1.0`), the update changes nothing: tell the person, and ask before you
+  change the pin.
+- If the first number of the version changed (1.x to 2.x), tell the person: their older scripts
+  may need changes.
+- If the update fails (no network, for one), go on with the installed version when it is 1.1 or
+  later, and say that it may not be the latest.
+
 ## 1. Agree on what to make
 
 When starting a new print, always ask which printer and filament it is for, even when you
