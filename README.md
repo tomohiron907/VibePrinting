@@ -45,8 +45,6 @@ with 23 g of PLA, in one line that climbs from the floor to the rim without a se
 </tr>
 </table>
 
-The scripts are in [examples/](examples); gcoordinator's check finds no errors and no warnings in any of them.
-
 ### In plastic
 
 ![Photograph of five printed vessels with woven and rippled walls](images/printed.jpg)
