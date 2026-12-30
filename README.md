@@ -45,8 +45,7 @@ with 23 g of PLA, in one line that climbs from the floor to the rim without a se
 </tr>
 </table>
 
-The pictures above are renders of the toolpaths, line by line as the nozzle would lay them. The scripts are in
-[examples/](examples); gcoordinator's check finds no errors and no warnings in any of them.
+The scripts are in [examples/](examples); gcoordinator's check finds no errors and no warnings in any of them.
 
 ### In plastic
 
