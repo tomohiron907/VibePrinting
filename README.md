@@ -81,8 +81,10 @@ keeps it at the latest release.
 2. **It draws the path and checks it.** Size, time, filament, lines hanging in the air, steps too steep to hold,
    strings, balance on the bed: the agent looks for trouble and fixes it, or tells you what is risky and why.
 3. **You see it in 3D.** Every version opens in your browser. Turn it around and go through it layer by layer.
-4. **You point, and talk.** Click a line in the viewer and say *“make the ones like this thicker”*.
-5. **You decide when to print.** Only then does the agent save the file, for your printer. It never sends anything
+4. **You see it finished.** The agent can also render a realistic picture of the print. It asks before it installs what
+   that needs, when your first print is ready. Say *“render it”*, and it asks for the color and the background.
+5. **You point, and talk.** Click a line in the viewer and say *“make the ones like this thicker”*.
+6. **You decide when to print.** Only then does the agent save the file, for your printer. It never sends anything
    to a printer itself.
 
 ![The vase in the browser viewer](images/viewer.jpg)
@@ -116,6 +118,11 @@ cp -r VibePrinting/skills/vibe-printing ~/.claude/skills/
 
 **Install gcoordinator by hand:** `uv add gcoordinator`, or `pip install -U gcoordinator`. If your project uses a
 local, editable copy of gcoordinator, the agent leaves it as it is.
+
+**Pictures of the finished print:** they are made with Blender's Python package (bpy), which the agent installs only
+if you agree: about 400 MB to download, in a separate Python, without the Blender application. To do it by hand:
+`python -m gcoordinator render --setup`. It needs gcoordinator 1.2 or later, and a Mac with Apple silicon, Windows,
+or Linux (x86_64). bpy is licensed under the GPL and is not part of VibePrinting or gcoordinator.
 
 **See an example in 3D:** with gcoordinator installed, `python -m gcoordinator view examples/zen_garden.py`
 
