@@ -1,6 +1,6 @@
 ---
 name: vibe-printing
-description: Design 3D prints (FDM) together with a person by writing toolpaths in Python with the gcoordinator library, checking them, and showing them in 3D before anything is printed. Use when the person wants to make something to 3D print from a description, sketch or idea (a vase, a lattice, an infill pattern, non-planar layers, a test print), or to change such a script, and no slicer or CAD file is involved.
+description: Design 3D prints (FDM) together with a person by writing toolpaths in Python with the gcoordinator library, checking them, and showing them in 3D and as a render before anything is printed. Use when the person wants to make something to 3D print from a description, sketch or idea (a vase, a lattice, an infill pattern, non-planar layers, a test print), or to change such a script, and no slicer or CAD file is involved.
 ---
 
 # VibePrinting
@@ -143,7 +143,47 @@ the others do not, say it in a sentence with the number of paths it covers ("the
 from the right in every layer above 5 mm: 84 paths"), and ask whether that is what they mean
 before changing the script. If they say no, ask for another example rather than guessing again.
 
-## 5. Print only when the person says so
+## 5. Then show what the finished print will look like
+
+The 3D view shows the lines; a render shows the object: the same lines in plastic, under lights, made
+with Blender. It is recommended for every finished version, and optional: the person may not want
+Blender. Always do step 4 first, so that they have something to look at while it renders.
+
+Once per session, see whether it is set up:
+
+```bash
+python -m gcoordinator render --status
+```
+
+- Exit status 0: ready.
+- Exit status 1, not set up: ask the person, once. Say that it downloads Blender's Python package, bpy
+  (about 400 MB, 1 GB on disk), once, into a separate Python in gcoordinator's cache directory, that
+  their project and its Python stay as they are, and that the Blender application is not needed.
+  Recommend it. If they agree, run `python -m gcoordinator render --setup`. If not, the 3D view is enough:
+  go on, and do not ask again in this session.
+- Exit status 3, not possible on this computer (an Intel Mac, for one): say so in one line and go on.
+- Exit status 2, or `render` is not a command: gcoordinator is older than 1.2. Go on without a render.
+
+When it is ready, run this without asking, in the background if you can:
+
+```bash
+python -m gcoordinator render script.py -o renders/script.png --color "#F2EFE9"
+```
+
+- It takes from half a minute to a few minutes. Say that it is on its way, and take the person's answer
+  meanwhile. If they change the print before it is done, drop that render.
+- `--color`: the filament they chose, as near as you can tell. `--style photo` (on black, the default),
+  `studio` (on a light table; better for dark filament), or `lamp` for a shade that is lit from inside.
+  `--azimuth` and `--elevation` (degrees) turn the camera to the side that matters.
+- Skip it for small fixes between two versions, and for test pieces. `--quality draft` is faster when
+  they only want an impression.
+- Look at the picture yourself, then show it: in your reply if you can show images there, and by opening
+  the file for them (`open` on a Mac, `start ""` on Windows, `xdg-open` on Linux); give its path too.
+- Say that it is a render of the planned lines, not a promise: it shows no strings, sagging or gaps, so
+  the warnings from step 3 still stand.
+- If it fails, say so in one line with the reason and go on. A missing render never holds up a print.
+
+## 6. Print only when the person says so
 
 When they are happy, save the file they will print (`gcode.save("name.gcode")`, or
 `"name.gcode.3mf"` for Bambu Lab printers) and tell them the estimated time and filament from
