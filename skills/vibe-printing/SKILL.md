@@ -182,11 +182,13 @@ to pick from if you have a tool for that, and put your suggestion for this print
 | --- | --- | --- |
 | Color | the filament they chose, white, one or two that suit the print, or their own | `--color "#RRGGBB"` |
 | Background and light | on black, like a photograph; on a light table; as a lamp, lit from inside | `--style photo`, `studio`, `lamp` |
-| Camera | a little to the right (the default), straight from the front, from above | `--azimuth -60` or `-90`; `--elevation 20`, `60` |
 | Quality | normal; a quick draft; high, the slowest | `--quality normal`, `draft`, `high` |
 
-Leave out what they have already said ("render it in blue on black" leaves the camera and the quality).
-If they say it is up to you, choose, and say what you chose. For another render of the same print, keep
+Leave out what they have already said ("render it in blue on black" leaves only the quality).
+If they say it is up to you, choose, and say what you chose. Do not ask about the
+camera: choose the side that shows the print best (`--azimuth`, degrees: -60 by default, a little to the right;
+-90 is the front. `--elevation`: 20 by default, 40 for a flat print; 90 is straight down), and turn it when
+the person says so ("more from above"). For another render of the same print, keep
 their answers and change only what they ask for.
 
 **When you finish or change a print**, render it once without asking, with their last answers, or with
