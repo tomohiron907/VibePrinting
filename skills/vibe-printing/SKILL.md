@@ -40,26 +40,6 @@ leave it as it is, and do not replace it with the release. Otherwise, installed 
 - If the update fails (no network, for one), go on with the installed version when it is 1.1 or
   later, and say that it may not be the latest.
 
-### Ask about renders
-
-Right after that, see whether gcoordinator can render pictures of the finished print (step 5):
-
-```bash
-python -m gcoordinator render --status
-```
-
-- Exit status 0: ready. Say nothing.
-- Exit status 1, not set up: ask the person whether to install it, before you go on. This one is not
-  yours to decide, unlike gcoordinator. Say what it is for (a realistic picture of each finished print),
-  that it downloads Blender's Python package, bpy, once (about 400 MB, 1 GB on disk) into a separate
-  Python in gcoordinator's cache directory, that their project and its Python stay as they are, and that
-  the Blender application is not needed. Recommend it.
-  - Yes: run `python -m gcoordinator render --setup`, in the background if you can, and go on with step 1.
-  - No: the 3D view is enough. Do not ask again in this session. If they say they never want it, add a
-    line that says so to the project's `CLAUDE.md`, and do not ask where you find such a line.
-- Exit status 3, not possible on this computer (an Intel Mac, for one): say so in one line and go on.
-- Exit status 2, or `render` is not a command: gcoordinator is older than 1.2. Go on without renders.
-
 ## 1. Agree on what to make
 
 When starting a new print, always ask which printer and filament it is for, even when you
@@ -166,9 +146,30 @@ before changing the script. If they say no, ask for another example rather than 
 ## 5. Then show what the finished print will look like
 
 The 3D view shows the lines; a render shows the object: the same lines in plastic, under lights, made
-with Blender. Do it only when it is set up (see "Ask about renders" in step 0), and always after step 4,
-so that they have something to look at while it renders. If the person asks for a render and it is not
-set up, offer the setup again, even if they declined before.
+with Blender. Always do step 4 first, so that they have something to look at while it renders.
+
+### Is it set up?
+
+When the first print of the session is finished and shown in 3D (not before), or when the person asks
+for a render, check:
+
+```bash
+python -m gcoordinator render --status
+```
+
+- Exit status 0: ready.
+- Exit status 1, not set up: ask the person whether to install it; do not install it unasked. Say what it
+  is for (a realistic picture of the finished print), that it downloads Blender's Python package, bpy,
+  once (about 400 MB, 1 GB on disk) into a separate Python in gcoordinator's cache directory, that their
+  project and its Python stay as they are, and that the Blender application is not needed. Recommend it.
+  - Yes: run `python -m gcoordinator render --setup`, then render.
+  - No: the 3D view is enough. Do not ask again in this session, unless they ask for a render. If they
+    say they never want it, add a line that says so to the project's `CLAUDE.md`, and do not ask where
+    you find such a line.
+- Exit status 3, not possible on this computer (an Intel Mac, for one): say so in one line and go on.
+- Exit status 2, or `render` is not a command: gcoordinator is older than 1.2. Go on without a render.
+
+### Render
 
 ```bash
 python -m gcoordinator render script.py -o renders/script.png --style studio --color "#2F6DB5"

@@ -72,8 +72,7 @@ You need [Claude Code](https://claude.com/claude-code) and Python 3.10 or later.
 ```
 
 Then open Claude Code in an empty folder and say what you want to make. The skill installs gcoordinator for you and
-keeps it at the latest release. It also asks whether you want renders, realistic pictures of the finished print,
-which need a larger download.
+keeps it at the latest release.
 
 ## How a session goes
 
@@ -82,8 +81,8 @@ which need a larger download.
 2. **It draws the path and checks it.** Size, time, filament, lines hanging in the air, steps too steep to hold,
    strings, balance on the bed: the agent looks for trouble and fixes it, or tells you what is risky and why.
 3. **You see it in 3D.** Every version opens in your browser. Turn it around and go through it layer by layer.
-4. **You see it finished.** If you said yes to renders, you also get a picture of the print. Say *“render it”*, and
-   the agent asks for the color, the background and the camera.
+4. **You see it finished.** The agent can also render a realistic picture of the print. It asks before it installs what
+   that needs, when your first print is ready. Say *“render it”*, and it asks for the color, the background and the camera.
 5. **You point, and talk.** Click a line in the viewer and say *“make the ones like this thicker”*.
 6. **You decide when to print.** Only then does the agent save the file, for your printer. It never sends anything
    to a printer itself.
