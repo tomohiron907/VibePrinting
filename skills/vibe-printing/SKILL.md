@@ -172,6 +172,8 @@ python -m gcoordinator render script.py -o renders/script.png --color "#F2EFE9"
 
 - It takes from half a minute to a few minutes. Say that it is on its way, and take the person's answer
   meanwhile. If they change the print before it is done, drop that render.
+- The lines are as wide as the printer's nozzle makes them: that comes from the script's `gc.GCode`, so
+  there is nothing to pass.
 - `--color`: the filament they chose, as near as you can tell. `--style photo` (on black, the default),
   `studio` (on a light table; better for dark filament), or `lamp` for a shade that is lit from inside.
   `--azimuth` and `--elevation` (degrees) turn the camera to the side that matters.
